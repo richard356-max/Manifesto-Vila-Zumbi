@@ -1,0 +1,278 @@
+:root{
+  --bg:#0f1115;
+  --panel:#0b0c0e;
+  --muted:#98a0ad;
+  --accent:#7dd3fc;
+  --glass: rgba(255,255,255,0.04);
+  --shadow: 0 12px 40px rgba(2,6,23,0.7);
+  --radius:14px;
+  --control-height:64px;
+  --ui-fade-duration:320ms;
+  --flip-duration:700ms;
+}
+html,body{height:100%;width:100%;margin:0;background:linear-gradient(180deg, rgba(10,12,15,1) 0%, rgba(12,14,18,1) 60%);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;overflow:hidden;}
+.loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(8,10,12,0.6));z-index:9999;flex-direction:column;gap:18px;color:var(--muted);backdrop-filter:blur(6px);}
+.loading .bar{width:360px;max-width:80vw;height:12px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);}
+.loading .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#4f46e5 60%);transition:width 500ms ease;}
+.reader{width:100vw;height:100vh;min-width:100%;min-height:100%;display:flex;flex-direction:column;position:relative;box-sizing:border-box;}
+.topbar{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:flex-start;gap:12px;align-items:center;z-index:60;pointer-events:auto;}
+.brand{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px 12px;border-radius:12px;box-shadow:var(--shadow);backdrop-filter:blur(6px);}
+.brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#001;box-shadow:0 6px 20px rgba(125,211,252,0.08), inset 0 -6px 14px rgba(0,0,0,0.2);}
+.brand h1{font-size:14px;margin:0;color:#e8eef6;} .brand p{margin:0;color:var(--muted);font-size:12px;}
+.canvas{flex:1;display:flex;align-items:center;justify-content:center;padding:calc(var(--control-height) + 20px) 24px 110px 24px;box-sizing:border-box;position:relative;isolation:isolate;width:100%;height:100%;}
+.spread{position:relative;display:flex;align-items:center;justify-content:center;gap:28px;transform-style:preserve-3d;perspective:1400px;will-change:transform;max-width:calc(100% - 120px);max-height:calc(100% - 120px);}
+.page-frame{width:640px;height:900px;max-width:44vw;max-height:82vh;background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow), 0 3px 12px rgba(0,0,0,0.5);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;user-select:none;cursor:grab;transition:box-shadow 200ms ease, transform 300ms ease;border:1px solid rgba(255,255,255,0.03);}
+.page-frame .paper{position:absolute;inset:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 1px 0 rgba(0,0,0,0.06);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.page-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;}
+.page-frame.left{transform-origin:left center;} .page-frame.right{transform-origin:right center;}
+.page-frame:hover{box-shadow:0 22px 60px rgba(2,6,23,0.75);transform:translateY(-6px);}
+.hint{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 200ms;} .page-frame:hover .hint{opacity:1;}
+.hint .chev{width:70px;height:70px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,0.5);}
+.flip-overlay{position:absolute;z-index:50;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,box-shadow;}
+.flip-surface{position:absolute;inset:0;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(2,6,23,0.6);transform-style:preserve-3d;backface-visibility:hidden;}
+.flip-shadow{position:absolute;inset:0;pointer-events:none;z-index:20;background:linear-gradient(90deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55));opacity:0;transition:opacity 160ms;}
+.controls{position:fixed;height:var(--control-height);left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;box-sizing:border-box;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,0.03);z-index:70;transition:transform var(--ui-fade-duration) ease, opacity var(--ui-fade-duration);}
+.controls.hidden{transform:translateY(100%);opacity:0;pointer-events:none;}
+.btn{background:var(--glass);border-radius:10px;color:#eaf6ff;padding:8px 12px;display:inline-flex;gap:8px;align-items:center;font-size:14px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform 120ms ease, background 160ms;}
+.page-indicator{color:var(--muted);font-size:13px;min-width:120px;text-align:center;}
+.thumbs{position:fixed;left:14px;right:14px;height:90px;bottom:calc(var(--control-height) + 20px);display:flex;align-items:center;gap:10px;padding:10px;box-sizing:border-box;z-index:65;pointer-events:auto;justify-content:center;}
+.thumbs .strip{display:flex;gap:8px;align-items:center;overflow:auto;padding:6px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+.thumb{width:72px;height:96px;border-radius:8px;overflow:hidden;cursor:pointer;flex:0 0 auto;border:2px solid transparent;box-shadow:0 8px 20px rgba(2,6,23,0.5);}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.thumb.active{outline:3px solid rgba(125,211,252,0.18);transform:translateY(-4px);}
+.cover-badge{position:absolute;top:20px;right:26px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:8px 12px;border-radius:10px;font-weight:600;color:#e8eef6;z-index:60;box-shadow:0 8px 20px rgba(2,6,23,0.6);}
+.search{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:80;display:flex;gap:8px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));padding:8px 12px;border-radius:999px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+.search input{background:transparent;border:0;outline:none;color:#fff;font-size:14px;width:320px;}
+@media (max-width:900px){.spread{gap:8px}.page-frame{width:86vw;height:92vh;max-width:unset;max-height:unset;border-radius:10px}.thumbs{height:72px;bottom:calc(var(--control-height) + 14px)}.controls{padding:8px 8px}}
+@media (max-width:520px){.brand p{display:none}.page-frame{height:86vh;width:92vw;border-radius:8px}.page-frame.left,.page-frame.right{transform-origin:center center}.thumbs{display:none}}
+button:focus,.btn:focus,.thumb:focus{outline:3px solid rgba(125,211,252,0.22);outline-offset:2px}
+.sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+/* Digital Reader — Settings button & panel */
+.dr-settings-root { position: fixed; right: 18px; bottom: 90px; z-index: 120; font-family: Inter, Arial, sans-serif; }
+.dr-settings-toggle {
+  width:46px;height:46px;border-radius:999px;border:0;background:linear-gradient(180deg,#0b1220,#061018);
+  color:#eaf6ff;font-size:22px;cursor:pointer;box-shadow:0 8px 26px rgba(2,6,23,0.6);
+  display:flex;align-items:center;justify-content:center;
+}
+.dr-settings-toggle:focus{ outline:3px solid rgba(125,211,252,0.18); outline-offset:3px; }
+
+.dr-settings-panel {
+  width:230px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:#eaf6ff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 18px 50px rgba(2,6,23,0.7);
+  transform-origin:bottom right; transform:scale(0.92); opacity:0; pointer-events:none;
+  transition:transform 160ms ease, opacity 140ms ease;
+}
+.dr-settings-panel.open { transform:scale(1); opacity:1; pointer-events:auto; }
+.dr-settings-header { font-weight:700; margin-bottom:8px; color:#dbeafe; font-size:14px; }
+.dr-settings-body { display:flex; flex-direction:column; gap:8px; font-size:13px; color:#cbd5e1; }
+.dr-settings-body label { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.dr-settings-body input[type="checkbox"] { width:16px;height:16px; }
+.dr-settings-footer { display:flex; justify-content:flex-end; margin-top:8px; }
+.dr-btn { background:transparent;border:1px solid rgba(255,255,255,0.06); padding:6px 8px;border-radius:8px;color:#dbeafe; cursor:pointer; }
+/* Botão flutuante canto e painel lateral - ADICIONADO PELO SCRIPT */
+.dr-corner-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  border:0;
+  background:linear-gradient(180deg,#0b1220,#061018);
+  color:#eaf6ff;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 8px 26px rgba(2,6,23,0.6);
+  z-index:140;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dr-corner-toggle:focus{ outline:3px solid rgba(125,211,252,0.18); outline-offset:3px; }
+
+.dr-side-panel {
+  position: fixed;
+  top: 72px;
+  right: 18px;
+  width: 320px;
+  max-width: 90vw;
+  height: calc(100vh - 96px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #eaf6ff;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(2,6,23,0.7);
+  transform: translateX(10px) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 180ms ease, opacity 160ms ease;
+  z-index: 145;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+}
+.dr-side-panel.open {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.dr-side-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-weight:700;
+}
+.dr-side-close {
+  background: transparent;
+  border: 0;
+  color: #eaf6ff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.dr-side-content {
+  padding: 12px;
+  flex: 1 1 auto;
+}
+.dr-side-content #controls {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width:600px){
+  .dr-side-panel { right: 8px; left: 8px; width: auto; max-width: calc(100vw - 16px); top: 64px; height: calc(100vh - 80px); }
+  .dr-corner-toggle { right: 12px; bottom: 12px; }
+}
+
+/* Clean mode (if used) */
+.dr-clean #controls,
+.dr-clean #topbar,
+.dr-clean #thumbs,
+.dr-clean #search,
+.dr-clean .cover-badge,
+.dr-clean .page-indicator,
+.dr-clean .hint,
+.dr-clean .thumb {
+  display: none !important;
+}
+
+/* ADICIONADO: painel cinza + opções em "cartões" pretos */
+.dr-settings-panel,
+.dr-side-panel {
+  background: #bfc6cc !important; /* fundo cinza do painel */
+  color: #0b1220 !important;
+  box-shadow: 0 16px 40px rgba(2,6,23,0.45) !important;
+}
+
+/* cada opção vira um cartão preto, com padding e borda arredondada */
+.dr-settings-panel .dr-settings-body label,
+.dr-side-panel .dr-side-content label,
+.dr-settings-body label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #000000;
+  color: #eaf6ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.45);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* checkbox um pouco maior */
+.dr-settings-body input[type="checkbox"],
+.dr-side-panel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* limpar fundo do footer/header para combinar com o cinza */
+.dr-settings-panel .dr-settings-footer,
+.dr-side-header {
+  background: transparent;
+}
+
+/* manter #controls com visual consistente quando movido ao painel */
+.dr-side-content .dr-moved-controls,
+.dr-side-content #controls {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* esconder hints/indicadores que não fazem sentido no painel */
+.dr-side-content .dr-moved-controls .hint,
+.dr-side-content .dr-moved-controls .page-indicator,
+.dr-side-content #controls .hint,
+.dr-side-content #controls .page-indicator {
+  display: none !important;
+}
+
+/* ===== ADICIONADO: Painel cinza + cartões pretos + regras fortes ===== */
+#dr-side-panel.dr-side-panel,
+.dr-side-panel {
+  background: #bfc6cc !important; /* painel cinza */
+  color: #0b1220 !important;
+  box-shadow: 0 16px 40px rgba(2,6,23,0.45) !important;
+}
+
+/* cartão preto para cada label/opção dentro do painel lateral e painel de settings */
+#dr-side-panel .dr-side-content label,
+.dr-side-panel .dr-side-content label,
+#dr-settings-panel .dr-settings-body label,
+.dr-settings-panel .dr-settings-body label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #000000 !important;
+  color: #eaf6ff !important;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.45) !important;
+  margin-bottom: 8px !important;
+  cursor: pointer !important;
+}
+
+/* tamanho do checkbox */
+#dr-side-panel input[type="checkbox"],
+#dr-settings-panel input[type="checkbox"],
+.dr-side-panel input[type="checkbox"],
+.dr-settings-panel input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 auto !important;
+}
+
+/* garantir que qualquer #controls movido dentro do painel perca estilos de rodapé */
+.dr-side-content .dr-moved-controls,
+.dr-side-content #controls {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-shadow: none !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* esconder hints/indicadores inválidos no painel */
+.dr-side-content .dr-moved-controls .hint,
+.dr-side-content .dr-moved-controls .page-indicator,
+.dr-side-content #controls .hint,
+.dr-side-content #controls .page-indicator {
+  display: none !important;
+}
+
+/* responsivo */
+@media (max-width:600px){
+  .dr-side-panel { right: 8px; left: 8px; width: auto; max-width: calc(100vw - 16px); top: 64px; height: calc(100vh - 80px); }
+  .dr-corner-toggle { right: 12px; bottom: 12px; }
+}

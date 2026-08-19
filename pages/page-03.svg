@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1748" viewBox="0 0 1200 1748">
+  <rect width="100%" height="100%" fill="#f7f7fb"/>
+  <rect x="60" y="80" width="1080" height="1588" rx="20" fill="#ffffff" stroke="#e6eef6"/>
+  <text x="120" y="200" font-family="Inter, Arial" font-size="36" fill="#111">Página 3 — Demonstração</text>
+  <text x="120" y="260" font-family="Inter, Arial" font-size="16" fill="#444">Esta é a página 3. Substitua por pages/page-03.jpg ou .svg reais quando quiser.</text>
+  <text x="1000" y="1680" font-size="18" fill="#888">3/5</text>
+</svg>

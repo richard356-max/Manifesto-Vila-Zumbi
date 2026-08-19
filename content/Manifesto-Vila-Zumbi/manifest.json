@@ -1,0 +1,13 @@
+{
+  "title": "Manifesto Vila Zumbi",
+  "pages": [
+    { "id": 1, "image": "content/Manifesto-Vila-Zumbi/images/001.jpeg", "text": "content/Manifesto-Vila-Zumbi/texts/001.txt" },
+    { "id": 2, "image": "content/Manifesto-Vila-Zumbi/images/002.jpeg", "text": "content/Manifesto-Vila-Zumbi/texts/002.txt" },
+    { "id": 3, "image": "content/Manifesto-Vila-Zumbi/images/003.jpeg", "text": "content/Manifesto-Vila-Zumbi/texts/003.txt" },
+    { "id": 4, "image": "content/Manifesto-Vila-Zumbi/images/004.jpeg", "text": "content/Manifesto-Vila-Zumbi/texts/004.txt" },
+    { "id": 5, "image": "content/Manifesto-Vila-Zumbi/images/005.jpeg" },
+    { "id": 6, "image": "content/Manifesto-Vila-Zumbi/images/006.jpeg" },
+    { "id": 7, "image": "content/Manifesto-Vila-Zumbi/images/007.jpeg" },
+    { "id": 8, "image": "content/Manifesto-Vila-Zumbi/images/008.jpeg" }
+  ]
+}

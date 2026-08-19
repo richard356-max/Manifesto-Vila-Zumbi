@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Digital Reader — Demo</title>
+  <meta name="description" content="Leitor digital demo com animação de virar página, zoom, thumbnails, fullscreen e mais." />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div style="text-align:center">
+      <h2 style="margin:0 0 8px 0">Carregando publicação…</h2>
+      <small id="loading-msg">Preparando páginas</small>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="loading-bar"></i></div>
+  </div>
+
+  <div class="reader" id="reader" role="application" aria-label="Leitor de publicações">
+    <div class="topbar" id="topbar">
+      <div class="brand" role="banner">
+        <div class="logo" aria-hidden="true">DR</div>
+        <div>
+          <h1>Digital Reader</h1>
+          <p id="doc-meta">Minha Publicação — Autor</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas" id="canvas" tabindex="0">
+      <div class="spread" id="spread" aria-live="polite"></div>
+    </div>
+
+    <div class="cover-badge" id="cover-badge" aria-hidden="true">Capa</div>
+
+    <div class="search" id="search" hidden>
+      <input id="search-input" placeholder="Pesquisar no documento..." aria-label="Pesquisar no documento" />
+      <button class="btn" id="search-next" title="Próximo">Próximo</button>
+    </div>
+
+    <div class="thumbs" id="thumbs">
+      <div class="strip" id="thumb-strip" role="list" aria-label="Miniaturas de páginas"></div>
+    </div>
+
+    <div class="controls" id="controls" role="toolbar" aria-label="Barra de controles">
+      <div class="left">
+        <button class="btn" id="btn-prev" aria-label="Página anterior">◀ Anterior</button>
+        <button class="btn" id="btn-next" aria-label="Próxima página">Próxima ▶</button>
+      </div>
+      <div class="center">
+        <div class="page-indicator" id="page-indicator" aria-live="polite">Página 1 de 5</div>
+      </div>
+      <div class="right">
+        <div class="btn" id="zoom-out" aria-label="Diminuir zoom">− 100%</div>
+        <div class="btn" id="zoom-reset" aria-label="Redefinir zoom">Ajustar</div>
+        <div class="btn" id="zoom-in" aria-label="Aumentar zoom">+ Zoom</div>
+        <div class="btn" id="btn-full" aria-label="Tela cheia">Tela cheia</div>
+        <div class="btn" id="btn-thumbs" aria-label="Mostrar miniaturas">Miniaturas</div>
+        <div class="btn" id="btn-search" aria-label="Pesquisar">🔎</div>
+        <div class="btn" id="btn-theme" aria-label="Alternar tema">Tema</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <div id="viewer"></div>
+  <script src="js/init-reader.js" type="module"></script>
+</body>
+</html>
